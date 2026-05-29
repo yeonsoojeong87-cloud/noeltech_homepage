@@ -1,0 +1,841 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>노을테크 | AI 회계·세무 자동화 SaaS</title>
+  <meta name="description" content="노을테크는 중소기업을 위한 회계·세무 자동화 AI 어시스턴트 노을AI를 만드는 B2B SaaS 기업입니다.">
+  <style>
+    :root {
+      --ink: #18202a;
+      --muted: #5f6b78;
+      --line: #dbe2e8;
+      --paper: #f7f3ec;
+      --surface: #ffffff;
+      --night: #13202b;
+      --amber: #e87535;
+      --teal: #0f9b8e;
+      --blue: #2868d9;
+      --green: #507d48;
+      --shadow: 0 22px 60px rgba(19, 32, 43, .18);
+      --radius: 8px;
+      font-family: Pretendard, "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      line-height: 1.55;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      border-bottom: 1px solid rgba(219, 226, 232, .8);
+      background: rgba(247, 243, 236, .88);
+      backdrop-filter: blur(18px);
+    }
+
+    .nav {
+      width: min(1180px, calc(100% - 40px));
+      min-height: 68px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      letter-spacing: 0;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 66% 36%, #ffe8b8 0 15%, transparent 16%),
+        linear-gradient(135deg, var(--amber), var(--teal));
+      box-shadow: inset 0 -6px 14px rgba(19, 32, 43, .18);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      color: #40505f;
+      font-size: 14px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .nav-cta,
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 42px;
+      padding: 0 18px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .nav-cta,
+    .button.primary {
+      color: #fff;
+      background: var(--night);
+    }
+
+    .button.secondary {
+      color: var(--night);
+      border-color: rgba(19, 32, 43, .18);
+      background: rgba(255, 255, 255, .7);
+    }
+
+    .hero {
+      min-height: calc(100vh - 68px);
+      display: grid;
+      align-items: center;
+      padding: 44px 0 72px;
+    }
+
+    .hero-inner {
+      width: min(1180px, calc(100% - 40px));
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, .88fr) minmax(420px, 1.12fr);
+      gap: 42px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      margin: 0 0 18px;
+      color: var(--teal);
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 0;
+    }
+
+    h1 {
+      margin: 0;
+      max-width: 640px;
+      font-size: clamp(40px, 6vw, 82px);
+      line-height: .98;
+      letter-spacing: 0;
+    }
+
+    .hero-copy {
+      margin: 24px 0 0;
+      max-width: 540px;
+      color: #4c5b68;
+      font-size: 19px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 34px;
+    }
+
+    .metric-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 42px;
+      max-width: 560px;
+    }
+
+    .metric {
+      border-left: 3px solid var(--amber);
+      padding: 4px 0 4px 14px;
+    }
+
+    .metric:nth-child(2) {
+      border-color: var(--teal);
+    }
+
+    .metric:nth-child(3) {
+      border-color: var(--blue);
+    }
+
+    .metric strong {
+      display: block;
+      font-size: 26px;
+      line-height: 1;
+    }
+
+    .metric span {
+      display: block;
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .hero-media {
+      position: relative;
+      min-height: 470px;
+    }
+
+    .hero-media img {
+      width: 100%;
+      height: min(66vh, 620px);
+      min-height: 430px;
+      object-fit: cover;
+      object-position: 52% center;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      display: block;
+    }
+
+    .insight-panel {
+      position: absolute;
+      left: -18px;
+      bottom: 28px;
+      width: min(320px, 68%);
+      padding: 18px;
+      border: 1px solid rgba(255, 255, 255, .44);
+      border-radius: var(--radius);
+      color: #f7fbff;
+      background: rgba(19, 32, 43, .78);
+      backdrop-filter: blur(18px);
+      box-shadow: 0 18px 44px rgba(19, 32, 43, .26);
+    }
+
+    .panel-label {
+      color: #b7d8d4;
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .panel-title {
+      margin: 8px 0 12px;
+      font-size: 21px;
+      font-weight: 900;
+      line-height: 1.25;
+    }
+
+    .progress {
+      height: 8px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .2);
+    }
+
+    .progress span {
+      display: block;
+      width: 83%;
+      height: 100%;
+      background: linear-gradient(90deg, var(--amber), var(--teal));
+    }
+
+    section {
+      padding: 86px 0;
+    }
+
+    .section-inner {
+      width: min(1180px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 28px;
+      margin-bottom: 34px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      max-width: 720px;
+      font-size: clamp(30px, 4vw, 52px);
+      line-height: 1.08;
+      letter-spacing: 0;
+    }
+
+    .section-head p {
+      margin: 0;
+      max-width: 420px;
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .feature {
+      min-height: 240px;
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, .66);
+    }
+
+    .feature .number {
+      color: var(--amber);
+      font-size: 13px;
+      font-weight: 900;
+    }
+
+    .feature h3 {
+      margin: 18px 0 12px;
+      font-size: 24px;
+      line-height: 1.2;
+    }
+
+    .feature p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .dark-band {
+      color: #eef4f5;
+      background: var(--night);
+    }
+
+    .dark-band .section-head p,
+    .dark-band .timeline p,
+    .dark-band .role p {
+      color: #b8c5cc;
+    }
+
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0;
+      border: 1px solid rgba(255, 255, 255, .18);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .timeline article {
+      min-height: 230px;
+      padding: 28px;
+      border-right: 1px solid rgba(255, 255, 255, .18);
+      background: rgba(255, 255, 255, .04);
+    }
+
+    .timeline article:last-child {
+      border-right: 0;
+    }
+
+    .timeline strong {
+      color: #ffd09f;
+      font-size: 14px;
+    }
+
+    .timeline h3 {
+      margin: 16px 0 12px;
+      font-size: 24px;
+    }
+
+    .people-layout {
+      display: grid;
+      grid-template-columns: .82fr 1.18fr;
+      gap: 36px;
+      align-items: start;
+    }
+
+    .org-card {
+      padding: 28px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      box-shadow: 0 16px 40px rgba(19, 32, 43, .08);
+    }
+
+    .org-card h3 {
+      margin: 0 0 20px;
+      font-size: 24px;
+    }
+
+    .org-list {
+      display: grid;
+      gap: 12px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .org-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 13px 0;
+      border-bottom: 1px solid #edf0f2;
+      font-weight: 800;
+    }
+
+    .org-list li:last-child {
+      border-bottom: 0;
+    }
+
+    .org-list span {
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .policy-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .policy {
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, .66);
+    }
+
+    .policy h3 {
+      margin: 0 0 12px;
+      font-size: 21px;
+    }
+
+    .policy ul {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--muted);
+    }
+
+    .roles {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .role {
+      padding: 22px;
+      border: 1px solid rgba(255, 255, 255, .18);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, .05);
+    }
+
+    .role h3 {
+      margin: 0 0 12px;
+      font-size: 21px;
+    }
+
+    .role p {
+      margin: 0;
+      font-size: 14px;
+    }
+
+    .security {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .security-item {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+    }
+
+    .security-dot {
+      flex: 0 0 14px;
+      width: 14px;
+      height: 14px;
+      margin-top: 6px;
+      border-radius: 50%;
+      background: var(--green);
+    }
+
+    .security-item p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .cta-band {
+      padding: 72px 0;
+      color: #fff;
+      background: linear-gradient(110deg, #d55f2d, #0f7f78 52%, #163653);
+    }
+
+    .cta-inner {
+      width: min(1180px, calc(100% - 40px));
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 30px;
+    }
+
+    .cta-inner h2 {
+      margin: 0;
+      max-width: 760px;
+      font-size: clamp(30px, 4vw, 54px);
+      line-height: 1.08;
+    }
+
+    .cta-inner p {
+      margin: 16px 0 0;
+      color: rgba(255, 255, 255, .8);
+    }
+
+    .site-footer {
+      padding: 34px 0;
+      color: #cad4da;
+      background: #101820;
+    }
+
+    .footer-inner {
+      width: min(1180px, calc(100% - 40px));
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      font-size: 14px;
+    }
+
+    @media (max-width: 900px) {
+      .nav {
+        min-height: 62px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .hero {
+        padding-top: 34px;
+      }
+
+      .hero-inner,
+      .people-layout,
+      .security,
+      .cta-inner {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-inner {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .hero-media {
+        width: 100%;
+        min-height: 0;
+      }
+
+      .hero-media img {
+        height: auto;
+        min-height: 0;
+        aspect-ratio: 4 / 3;
+      }
+
+      .feature-grid,
+      .timeline,
+      .roles,
+      .policy-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .timeline article {
+        border-right: 0;
+        border-bottom: 1px solid rgba(255, 255, 255, .18);
+      }
+
+      .timeline article:last-child {
+        border-bottom: 0;
+      }
+
+      .section-head {
+        align-items: start;
+        flex-direction: column;
+      }
+
+      .metric-strip {
+        grid-template-columns: 1fr;
+      }
+
+      .cta-inner {
+        display: grid;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .nav,
+      .hero-inner,
+      .section-inner,
+      .cta-inner,
+      .footer-inner {
+        width: min(100% - 28px, 1180px);
+      }
+
+      h1 {
+        font-size: 42px;
+      }
+
+      .hero-copy {
+        font-size: 17px;
+      }
+
+      .hero-actions {
+        display: grid;
+      }
+
+      .button,
+      .nav-cta {
+        width: 100%;
+      }
+
+      .insight-panel {
+        position: static;
+        width: 100%;
+        margin-top: 12px;
+      }
+
+      section {
+        padding: 62px 0;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav" aria-label="주요 메뉴">
+      <a class="brand" href="#">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>NoEulTech</span>
+      </a>
+      <div class="nav-links" aria-label="섹션 이동">
+        <a href="#product">제품</a>
+        <a href="#strategy">전략</a>
+        <a href="#people">조직</a>
+        <a href="#careers">채용</a>
+      </div>
+      <a class="nav-cta" href="#contact">PoC 문의</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-inner">
+        <div>
+          <p class="eyebrow">AI Accounting Automation · B2B SaaS</p>
+          <h1 id="hero-title">회계와 세무 업무가 자동으로 정리되는 시간</h1>
+          <p class="hero-copy">노을테크는 중소기업을 위한 회계·세무 자동화 AI 어시스턴트, 노을AI를 만듭니다. 반복 입력, 신고 준비, 분류 업무를 줄여 재무팀이 더 중요한 판단에 집중하도록 돕습니다.</p>
+          <div class="hero-actions">
+            <a class="button primary" href="#product">노을AI 살펴보기</a>
+            <a class="button secondary" href="#strategy">2026 로드맵 보기</a>
+          </div>
+          <div class="metric-strip" aria-label="회사 주요 지표">
+            <div class="metric">
+              <strong>82억</strong>
+              <span>2025년 매출</span>
+            </div>
+            <div class="metric">
+              <strong>150억</strong>
+              <span>2026년 목표 매출</span>
+            </div>
+            <div class="metric">
+              <strong>70명</strong>
+              <span>2026년 목표 인원</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-media">
+          <img src="assets/noeul-hero.png" alt="노을AI 회계 자동화 대시보드가 열린 노트북">
+          <div class="insight-panel" aria-label="노을AI 핵심 가치">
+            <div class="panel-label">NOEUL AI V2.0</div>
+            <div class="panel-title">부가세·원천세 자동신고 기능을 준비 중입니다.</div>
+            <div class="progress" aria-hidden="true"><span></span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="product" aria-labelledby="product-title">
+      <div class="section-inner">
+        <div class="section-head">
+          <h2 id="product-title">중소기업 재무팀을 위한 AI 어시스턴트</h2>
+          <p>노을AI는 회계·세무 데이터를 자동으로 분류하고, 신고 준비와 재무 업무 흐름을 하나의 SaaS 환경에서 관리합니다.</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature">
+            <span class="number">01</span>
+            <h3>회계·세무 자동분류</h3>
+            <p>영수증, 거래내역, 세무 항목을 AI가 빠르게 분류해 반복 검토 시간을 줄입니다.</p>
+          </article>
+          <article class="feature">
+            <span class="number">02</span>
+            <h3>신고 업무 자동화</h3>
+            <p>v2.0에서는 부가세와 원천세 자동신고 기능을 추가해 실무 부담을 낮춥니다.</p>
+          </article>
+          <article class="feature">
+            <span class="number">03</span>
+            <h3>안정적인 SaaS 운영</h3>
+            <p>Python/Django 기반 백엔드, AWS 인프라, REST API로 확장성과 안정성을 강화합니다.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="strategy" class="dark-band" aria-labelledby="strategy-title">
+      <div class="section-inner">
+        <div class="section-head">
+          <h2 id="strategy-title">2026년, 제품과 시장을 함께 확장합니다</h2>
+          <p>노을테크는 중소기업 고객 기반을 넓히고 엔터프라이즈 라인을 신설하며 해외 PoC를 준비합니다.</p>
+        </div>
+        <div class="timeline">
+          <article>
+            <strong>Product</strong>
+            <h3>노을AI v2.0 출시</h3>
+            <p>세무 자동신고 기능을 제품 핵심 경험으로 확장해 업무 자동화 범위를 넓힙니다.</p>
+          </article>
+          <article>
+            <strong>Market</strong>
+            <h3>엔터프라이즈 진출</h3>
+            <p>매출 1000억 원 이상 중견기업을 위한 신규 라인과 전담 영업 체계를 구축합니다.</p>
+          </article>
+          <article>
+            <strong>Global</strong>
+            <h3>일본·동남아 PoC</h3>
+            <p>현지 회계·세무 흐름을 조사하고 파트너십 기반의 검증 프로젝트를 준비합니다.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="people" aria-labelledby="people-title">
+      <div class="section-inner people-layout">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">TEAM STRUCTURE</p>
+            <h2 id="people-title">47명에서 70명으로, 실행 조직을 키웁니다</h2>
+          </div>
+        </div>
+        <div class="org-card">
+          <h3>2025년 12월 기준 조직</h3>
+          <ul class="org-list">
+            <li>경영지원본부 <span>8명</span></li>
+            <li>프로덕트본부 <span>22명</span></li>
+            <li>사업본부 <span>12명</span></li>
+            <li>AI연구소 <span>5명</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="section-inner" style="margin-top: 18px;">
+        <div class="policy-grid">
+          <article class="policy">
+            <h3>인력 확장 계획</h3>
+            <ul>
+              <li>개발팀 +5명, AI연구소 +3명</li>
+              <li>영업팀 +4명, 마케팅팀 +2명</li>
+              <li>CS팀 +3명, 디자인팀 +2명</li>
+              <li>인사팀 +2명, 재무팀 +1명</li>
+            </ul>
+          </article>
+          <article class="policy">
+            <h3>일하는 방식</h3>
+            <ul>
+              <li>유연근무제, 코어타임 10시부터 16시</li>
+              <li>주 2회 재택근무 허용</li>
+              <li>분기 1:1과 연 2회 정식 평가</li>
+              <li>교육비 연 100만원, 도서구입비 무제한</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="careers" class="dark-band" aria-labelledby="careers-title">
+      <div class="section-inner">
+        <div class="section-head">
+          <h2 id="careers-title">지금 필요한 핵심 직무</h2>
+          <p>노을테크는 제품 안정성, AI 모델 운영, 엔터프라이즈 영업, HR 운영 역량을 중심으로 채용을 확대합니다.</p>
+        </div>
+        <div class="roles">
+          <article class="role">
+            <h3>백엔드 개발자</h3>
+            <p>Python/Django, AWS, REST API 기반으로 노을AI 백엔드를 설계하고 확장합니다.</p>
+          </article>
+          <article class="role">
+            <h3>ML 엔지니어</h3>
+            <p>회계·세무 자동분류 모델과 LLM 파인튜닝, MLOps 운영을 담당합니다.</p>
+          </article>
+          <article class="role">
+            <h3>엔터프라이즈 영업</h3>
+            <p>중견기업 신규 영업, 제안서 작성, 계약 클로징을 리드합니다.</p>
+          </article>
+          <article class="role">
+            <h3>HRBP</h3>
+            <p>채용, 온보딩, 평가, HRD 전반을 설계하며 조직 성장을 지원합니다.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="security-title">
+      <div class="section-inner">
+        <div class="section-head">
+          <h2 id="security-title">민감한 HR·재무 데이터를 다루는 기준</h2>
+          <p>노을테크는 개인정보와 평가·급여 정보 보호를 제품과 내부 운영의 기본값으로 둡니다.</p>
+        </div>
+        <div class="security">
+          <div class="security-item">
+            <span class="security-dot" aria-hidden="true"></span>
+            <p>직원 개인정보는 사내 HR 시스템에서만 관리하고, 외부 LLM 도구 사용 시 마스킹을 필수로 적용합니다.</p>
+          </div>
+          <div class="security-item">
+            <span class="security-dot" aria-hidden="true"></span>
+            <p>평가 결과와 급여 정보는 본인 외 접근을 제한하며, 사내 챗봇 학습 데이터에서 개인정보를 자동 제외합니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="cta-band" aria-labelledby="contact-title">
+      <div class="cta-inner">
+        <div>
+          <h2 id="contact-title">재무 업무 자동화의 다음 기준을 함께 만드세요</h2>
+          <p>서울 성수동에서 시작한 노을테크는 2026년, 더 큰 고객과 더 넓은 시장으로 향합니다.</p>
+        </div>
+        <a class="button secondary" href="mailto:hello@noeultech.example">문의하기</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>주식회사 노을테크 · NoEulTech Co., Ltd.</span>
+      <span>AI 솔루션 · B2B SaaS · 서울 성수동</span>
+    </div>
+  </footer>
+</body>
+</html>
